@@ -1,0 +1,53 @@
+﻿using Gom.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace Gom
+{
+    /// <summary>
+    /// Логика взаимодействия для RegistrtationWindow.xaml
+    /// </summary>
+    public partial class RegistrtationWindow : Window
+    {
+        public RegistrtationWindow()
+        {
+            InitializeComponent();
+        }
+
+        private void RegistrationBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(LoginTb.Text) || string.IsNullOrEmpty(PasswordPb.Password) || string.IsNullOrEmpty(PasswordPb.Password))
+            {
+                MessageBox.Show("Заполните все поля!", "Предупреждение", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            else
+            {
+                User user = new User()
+                {
+                    Email = LoginTb.Text,
+                    Password = PasswordPb.Password
+                };
+
+                App.context.User.Add(user);
+                App.context.SaveChanges();
+                MessageBox.Show("Вы успешно зарегистрированы");
+
+                MainWindow authorizationWindow = new MainWindow();
+                authorizationWindow.Show();
+                Close();
+
+            }
+        }
+    }
+}
